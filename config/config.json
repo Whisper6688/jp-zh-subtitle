@@ -1,0 +1,20 @@
+{
+  "asr_mode": "ensemble",
+  "sensitivity": "aggressive",
+  "device": "cuda",
+  "balanced_model_dir": "models/asr/faster-whisper-large-v2",
+  "anime_whisper_dir": "models/asr/anime-whisper",
+  "qwen06_dir": "models/asr/Qwen3-ASR-0.6B",
+  "glossary": "config/glossary.csv",
+  "translator": {
+    "backend": "ollama",
+    "model": "sakura14b",
+    "host": "127.0.0.1:11435",
+    "batch_size": 8,
+    "num_ctx": 4096,
+    "num_gpu": null,
+    "temperature": 0.3
+  },
+  "layout": {"max_chars": 18, "max_lines": 2, "max_cps": 9, "max_dur_s": 7, "min_dur_s": 0.8},
+  "bilingual_ass": true
+}
