@@ -103,6 +103,16 @@ env\python.exe src\import_llm.py --gguf models\llm\sakura-14b-qwen3-v2.0beta1-iq
 - PyPI / download.pytorch.org / GitHub 可直连；GitHub 源码/Release 可经 `https://gh-proxy.com/` 前缀加速。
 - CTranslate2 在 CUDA 13 环境下需要 cuBLAS 12 DLL，已从本机 Ollama 自带的 `cuda_v12` 拷贝 `cublas64_12.dll` / `cublasLt64_12.dll` 到 `env/Lib/site-packages/ctranslate2/`。
 
+## 当前状态与实测（2026-12-31）
+
+- 已安装：Python 3.13 env、torch 2.11.0+cu130、WhisperJAV v1.10.4（editable，vendor 补丁）、faster-whisper/CT2（GPU）、ffmpeg 8.1.2、项目 Ollama（11435）。
+- 模型：`faster-whisper-large-v2`、`anime-whisper`、`WhisperSeg ASMR VAD`、`sakura14b`（Sakura-14B-Qwen3-v2.0beta1 IQ4_XS，已导入 `models/llm/ollama`，Ollama 显示约 6.8 GB 在 GPU + 其余在内存）。
+- 实测（15 秒日语 TTS 样本，RTX 4070 Laptop 8GB）：
+  - `balanced`（large-v2）GPU ASR：~16 s（含首次模型加载）；`anime`（anime-whisper）：~40 s；`ensemble` 两遍合并：~50 s；
+  - 翻译 4~5 条字幕（Sakura-14B，含首次加载）：~22 s；qwen2.5:14b（本机已有 Ollama 模型）~7~12 s。
+  - 离线模式（`HF_HUB_OFFLINE=1`、`TRANSFORMERS_OFFLINE=1`）ensemble ASR 复测通过。
+- 已验证：`run.bat`、`--out-dir`、日文/空格文件名、ASR 缓存、译文缓存、跳过已有输出、双语 ASS、QC 报告。
+
 ## 许可提示
 
 - WhisperJAV：MIT；anime-whisper：MIT；faster-whisper large-v2（Whisper）：MIT；Qwen3-ASR：Apache-2.0；WhisperSeg ASMR VAD：MIT。

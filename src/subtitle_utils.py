@@ -339,7 +339,7 @@ def qc_cues(cues: List[Cue], src_cues: Optional[List[Cue]] = None) -> dict:
         if c.end_ms <= c.start_ms:
             issues.append({"id": i, "type": "zero_duration", "detail": ""})
         for f in c.flags:
-            if f in ("overflow", "untranslated", "english_leak"):
+            if f in ("overflow", "untranslated", "english_leak", "kana_residual"):
                 issues.append({"id": i, "type": f, "detail": c.zh[:40]})
     return {
         "cues": len(cues),
